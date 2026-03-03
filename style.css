@@ -1,0 +1,377 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'PT Sans', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdfbf7;
+    background-image: radial-gradient(circle at top, #ffffff, #f0eadd);
+    color: #3b4255;
+    min-height: 100vh;
+    padding: 1rem; 
+}
+
+h1, .name, .birthday-banner, .stars {
+    font-family: 'Cinzel', serif;
+}
+
+/* Event Banner */
+.birthday-banner {
+    background: linear-gradient(90deg, transparent, rgba(204, 164, 92, 0.15), transparent);
+    color: #cca45c;
+    text-align: center;
+    padding: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(204, 164, 92, 0.3);
+    border-top: 1px solid rgba(204, 164, 92, 0.3);
+}
+
+.sparkle {
+    color: #cca45c;
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
+
+/* Music Button */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ffffff;
+    border: 2px solid #d3bc8e;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+    transition: transform 0.2s;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.header h1 {
+    color: #cca45c; 
+    font-size: 3rem;
+    letter-spacing: 2px;
+}
+
+/* Sticky Search Bar */
+.sticky-search {
+    position: sticky;
+    top: 20px; 
+    z-index: 1000; /* Dibuat sangat tinggi agar selalu di atas */
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#search-bar {
+    padding: 12px 25px;
+    width: 350px;
+    max-width: 90%; /* Supaya di HP tidak kepotong */
+    border-radius: 30px;
+    border: 2px solid #d3bc8e;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+#search-bar:focus {
+    box-shadow: 0 0 15px rgba(204, 164, 92, 0.6);
+    transform: scale(1.02);
+}
+
+/* --- PERBAIKAN SCROLL & LAYOUT POHON --- */
+.tree-container {
+    width: 100%;
+    overflow-x: auto; /* Memungkinkan scroll ke samping */
+    overflow-y: hidden;
+    text-align: center; /* Memusatkan pohon jika layarnya besar */
+    padding: 2rem 0;
+    position: relative;
+}
+
+.tree {
+    display: inline-block; /* KUNCI PERBAIKAN: Mencegah bagian kiri terpotong di HP */
+    min-width: max-content;
+    padding: 0 2rem; /* Memberi jarak agar tidak menempel di tepi layar */
+}
+
+.tree ul {
+    padding-top: 20px; 
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.tree li {
+    float: left; 
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 10px 0 10px;
+}
+
+/* Garis Cabang Pohon */
+.tree li::before, .tree li::after {
+    content: '';
+    position: absolute; top: 0; right: 50%;
+    border-top: 2px solid #cca45c; 
+    width: 50%; height: 20px;
+}
+.tree li::after {
+    right: auto; left: 50%;
+    border-left: 2px solid #cca45c;
+}
+.tree li:only-child::after, .tree li:only-child::before {
+    display: none;
+}
+.tree li:only-child { padding-top: 0; }
+.tree li:first-child::before, .tree li:last-child::after {
+    border: 0 none;
+}
+.tree li:last-child::before {
+    border-right: 2px solid #cca45c;
+    border-radius: 0 5px 0 0;
+}
+.tree li:first-child::after {
+    border-radius: 5px 0 0 0;
+}
+.tree ul ul::before {
+    content: '';
+    position: absolute; top: 0; left: 50%;
+    border-left: 2px solid #cca45c;
+    width: 0; height: 20px;
+    margin-left: -1px;
+}
+
+.couple-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* --- PERBAIKAN KLIK KARTU KARAKTER --- */
+.character-card {
+    background: #ffffff;
+    border: 2px solid #e0d8c8;
+    border-radius: 10px;
+    width: 220px;
+    height: 520px; /* Format memanjang yang sudah diperbaiki */
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer; 
+    position: relative;
+    z-index: 100; /* KUNCI PERBAIKAN KLIK: Memaksa kartu berada DI ATAS garis transparan */
+}
+
+.character-card.highlight {
+    transform: scale(1.1);
+    border-color: #cca45c;
+    box-shadow: 0 0 20px rgba(204, 164, 92, 0.6);
+    z-index: 105;
+}
+
+/* Honored Ancestors (Golden Aura) */
+.status-honored {
+    border: 3px solid #ffd700 !important; 
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); 
+    background: linear-gradient(180deg, #ffffff, #fffdf0) !important;
+}
+
+.status-honored .name {
+    color: #b8860b; 
+    text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.1);
+}
+
+.status-honored .foto-container {
+    border: 2px solid #ffd700;
+}
+
+.foto-container {
+    width: 100%;
+    height: 280px;
+    background-color: #f4f4f4;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    border: 1px solid #e0d8c8;
+}
+
+.foto-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stars {
+    color: #ffb13f; 
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.name {
+    font-size: 1.3rem;
+    color: #3b4255;
+    margin-bottom: 0.2rem;
+    min-height: 3.5rem; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin: 0.2rem 0;
+    font-weight: bold;
+}
+
+.element {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Elements */
+.pyro { background-color: #bf2818; }
+.hydro { background-color: #2b73b5; }
+.anemo { background-color: #359697; }
+.electro { background-color: #7b59a6; }
+.dendro { background-color: #5c9e31; }
+.cryo { background-color: #61aebd; }
+.geo { background-color: #cda335; color: #3b4255;}
+
+/* Modal / Zoom Pop-up Styles */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7); 
+    backdrop-filter: blur(5px); 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    position: relative;
+    transform: scale(1.1); /* Sedikit diperkecil agar tidak kepotong di HP saat di zoom */
+    animation: popIn 0.3s ease-out forwards;
+}
+
+.close-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #bf2818; 
+    color: white;
+    border: 2px solid #cca45c;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10000;
+    font-family: Arial, sans-serif;
+}
+
+.close-btn:hover {
+    transform: scale(1.1);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Constellation Line Styles */
+#constellation-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important; /* KUNCI PERBAIKAN KLIK: Memaksa klik tembus ke kartu di bawahnya */
+    z-index: 1; 
+}
+
+
+/* =========================================
+   MODE HP (MOBILE RESPONSIVE)
+   Otomatis aktif jika layar lebih kecil dari 768px
+========================================= */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .character-card {
+        width: 150px; /* Mengecilkan kartu di HP */
+        height: 390px;
+        padding: 0.5rem;
+    }
+    
+    .foto-container {
+        height: 190px; /* Menyesuaikan foto */
+    }
+    
+    .name {
+        font-size: 1rem;
+        min-height: 2.8rem;
+    }
+    
+    .stars {
+        font-size: 1rem;
+    }
+    
+    .info {
+        font-size: 0.75rem;
+    }
+    
+    .element {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.5rem;
+        margin-top: 0.5rem;
+    }
+    
+    .couple-container {
+        gap: 8px; /* Jarak suami istri lebih dekat di HP */
+    }
+
+    /* Saat HP, zoom card-nya sedikit diubah agar muat di layar */
+    @keyframes popIn {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1.4); opacity: 1; }
+    }
+}

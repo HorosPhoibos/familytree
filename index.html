@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Roster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=PT+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bgm" src="bgm.mp3" loop></audio>
+    <button id="music-toggle" class="music-btn">🔇</button>
+
+    <div id="birthday-banner" class="birthday-banner">
+        <span class="sparkle">✦</span> Upcoming Event: <span id="birthday-name">Loading...</span>'s Birthday in <span id="countdown-timer">--:--:--</span> <span class="sparkle">✦</span>
+    </div>
+
+    <div class="header">
+        <h1>Family Roster</h1>
+        <p>Daytime in Teyvat</p>
+    </div>
+    
+    <div class="sticky-search">
+        <input type="text" id="search-bar" placeholder="Search a character...">
+    </div>
+    
+    <div class="tree-container" id="tree-container">
+        <svg id="constellation-overlay"></svg>
+    </div>
+
+        
+   <div id="character-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">✖</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

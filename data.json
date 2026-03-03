@@ -1,0 +1,57 @@
+[
+    { "id": 1, "parentId": null, "spouseId": 2, "name": "Opung Co", "status": "Honored", "tanggalLahir": "1940-08-20", "foto": "foto/opco.jpg" },
+    { "id": 2, "parentId": null, "spouseId": 1, "name": "Opung Ce", "tanggalLahir": "1946-04-07", "foto": "foto/opce.jpg" },
+    { "id": 3, "parentId": null, "spouseId": 4, "name": "Opung Kalisari", "status": "Honored", "tanggalLahir": "1940-10-05", "foto": "foto/opkalisari.jpg" },
+    { "id": 4, "parentId": null, "spouseId": 3, "name": "Tua", "status": "Honored", "tanggalLahir": "1940-04-17", "foto": "foto/tua.jpg" },
+
+    { "id": 11, "parentId": 1, "spouseId": null, "name": "Tulang Ramos", "status": "Honored", "tanggalLahir": "1972-05-14", "foto": "foto/tulang.jpg" },
+    
+    { "id": 12, "parentId": 1, "spouseId": 201, "name": "Ongah Grace", "tanggalLahir": "1974-05-02", "foto": "foto/ongah.jpg" },
+    { "id": 201, "parentId": null, "spouseId": 12, "name": "Bapatongah Horas", "tanggalLahir": "1970-01-01", "foto": "foto/bptongah.jpg" },
+    
+    { "id": 13, "parentId": 1, "spouseId": 202, "name": "Iyang Maria", "tanggalLahir": "1971-02-14", "foto": "foto/iyang.jpg" },
+    { "id": 202, "parentId": null, "spouseId": 13, "name": "Pacik Agung", "tanggalLahir": "1968-01-01", "foto": "foto/agung.jpg" },
+    
+    { "id": 10, "parentId": 1, "spouseId": 16, "name": "Mama", "tanggalLahir": "1970-07-22", "foto": "foto/mama.jpg" },
+    { "id": 16, "parentId": 3, "spouseId": 10, "name": "Bapak", "tanggalLahir": "1968-05-13", "foto": "foto/bapak.jpg" },
+    
+    { "id": 14, "parentId": 3, "spouseId": 207, "name": "Amboru Linda", "tanggalLahir": "1973-06-30", "foto": "foto/boutoni.jpg" },
+    { "id": 207, "parentId": null, "spouseId": 14, "name": "Kella Toni", "tanggalLahir": "1970-01-01", "foto": "foto/kelatoni.jpg" },
+    
+    { "id": 15, "parentId": 3, "spouseId": 203, "name": "Bapaktua Juni", "tanggalLahir": "1975-09-12", "foto": "foto/bptua.jpg" },
+    { "id": 203, "parentId": null, "spouseId": 15, "name": "Inangtua Ana", "tanggalLahir": "1976-01-01", "foto": "foto/nangtua.jpg" },
+    
+    { "id": 17, "parentId": 3, "spouseId": 204, "name": "Amboru Ida", "tanggalLahir": "1978-03-05", "foto": "foto/bouida.jpg" },
+    { "id": 204, "parentId": null, "spouseId": 17, "name": "Kella Galung", "tanggalLahir": "1975-01-01", "foto": "foto/kelagalung.jpg" },
+    
+    { "id": 18, "parentId": 3, "spouseId": 205, "name": "Amboru Yanti", "tanggalLahir": "1978-03-05", "foto": "foto/bouyanti.jpg" },
+    { "id": 205, "parentId": null, "spouseId": 18, "name": "Kella Ian", "status": "Honored", "tanggalLahir": "1975-01-01", "foto": "foto/ian.jpg" },
+    
+    { "id": 19, "parentId": 3, "spouseId": 206, "name": "Amboru Nita", "tanggalLahir": "1978-03-05", "foto": "foto/bounita.jpg" },
+    { "id": 206, "parentId": null, "spouseId": 19, "name": "Kella Hari", "tanggalLahir": "1975-01-01", "foto": "foto/kelahari.jpg" },
+
+    { "id": 100, "parentId": 10, "spouseId": null, "name": "Joshua Joviando", "tanggalLahir": "1998-10-01", "foto": "foto/joshua.jpg" },
+    { "id": 101, "parentId": 10, "spouseId": null, "name": "Samuel Joviandre", "tanggalLahir": "2002-11-01", "foto": "foto/muel.jpg" },
+    { "id": 102, "parentId": 10, "spouseId": null, "name": "Ruth Putri Jovinka", "tanggalLahir": "2006-07-08", "foto": "foto/uti.jpg" },
+
+    { "id": 301, "parentId": 12, "spouseId": null, "name": "Andre", "tanggalLahir": "2000-01-01", "foto": "foto/andre.jpg" },
+    { "id": 302, "parentId": 12, "spouseId": null, "name": "Cia", "tanggalLahir": "2002-01-01", "foto": "foto/cia.jpg" },
+    
+    { "id": 303, "parentId": 13, "spouseId": null, "name": "Dqueenta", "tanggalLahir": "2000-01-01", "foto": "foto/dqueenta.jpg" },
+    { "id": 304, "parentId": 13, "spouseId": null, "name": "Harley", "tanggalLahir": "2002-01-01", "foto": "foto/harley.jpg" },
+    
+    { "id": 305, "parentId": 14, "spouseId": null, "name": "Martin", "tanggalLahir": "2000-01-01", "foto": "foto/martin.jpg" },
+    
+    { "id": 306, "parentId": 15, "spouseId": null, "name": "Jeremy", "tanggalLahir": "2000-01-01", "foto": "foto/jeremy.jpg" },
+    { "id": 307, "parentId": 15, "spouseId": null, "name": "Faren", "tanggalLahir": "2002-01-01", "foto": "foto/faren.jpg" },
+    
+    { "id": 310, "parentId": 17, "spouseId": null, "name": "Christian", "tanggalLahir": "2000-01-01", "foto": "foto/chris.jpg" },
+    { "id": 313, "parentId": 17, "spouseId": null, "name": "Atha", "tanggalLahir": "2002-01-01", "foto": "foto/atha.jpg" },
+    
+    { "id": 312, "parentId": 18, "spouseId": null, "name": "Tito", "tanggalLahir": "2000-01-01", "foto": "foto/tito.jpg" },
+    
+    { "id": 314, "parentId": 19, "spouseId": null, "name": "Lili", "tanggalLahir": "2000-01-01", "foto": "foto/lili.jpg" },
+    { "id": 311, "parentId": 19, "spouseId": null, "name": "Rafa", "tanggalLahir": "2002-01-01", "foto": "foto/rafa.jpg" },
+    { "id": 308, "parentId": 19, "spouseId": null, "name": "Ben", "tanggalLahir": "2004-01-01", "foto": "foto/ben.jpg" },
+    { "id": 309, "parentId": 19, "spouseId": null, "name": "Sammy", "tanggalLahir": "2006-01-01", "foto": "foto/sammy.jpg" }
+]
